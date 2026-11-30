@@ -12,7 +12,8 @@ const CONFIG = {
   instagram: 'https://www.instagram.com/azyzz_2.0/',
   tiktok: 'https://www.tiktok.com/@[YOUR_TIKTOK_HANDLE]',
   backupEndpoint: 'https://formspree.io/f/[YOUR_FORM_ID]',
-  usdToKes: '[USD_TO_KES_RATE]'
+  usdToKes: '[USD_TO_KES_RATE]',
+  portfolio: 'https://jibransheikh.binboi.biz'
 };
 
 const PREFILL = 'Hi Aziz, I would like to book a free 15-minute call.';
@@ -93,6 +94,93 @@ document.querySelectorAll('[data-track]').forEach(function (el) {
   });
 
   render(saved);
+})();
+
+/* ------------------------------------------------------------ Theme toggle */
+(function themeToggle() {
+  const root = document.documentElement;
+  const button = document.getElementById('themeToggle');
+  if (!button) return;
+
+  const icon = button.querySelector('.theme-icon');
+  const label = button.querySelector('.theme-label');
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  function apply(theme) {
+    const dark = theme === 'dark';
+    root.setAttribute('data-theme', theme);
+    button.setAttribute('aria-pressed', String(dark));
+    button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    if (icon) icon.textContent = dark ? '☀' : '☾';
+    if (label) label.textContent = dark ? 'Light' : 'Dark';
+    if (meta) meta.setAttribute('content', dark ? '#0a0a0a' : '#f5f2ea');
+    try { localStorage.setItem('azyzz-theme', theme); } catch (_) {}
+  }
+
+  apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  button.addEventListener('click', function () {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(next);
+    track('Theme Toggle', { theme: next });
+  });
+})();
+
+/* ------------------------------------------------------------ Binary shuffle */
+(function binaryShuffle() {
+  const strip = document.querySelector('.binary-strip');
+  const code = strip ? strip.querySelector('.binary-code') : null;
+  if (!strip || !code || REDUCED_MOTION) return;
+
+  const original = code.textContent;
+  let timer;
+
+  function scramble() {
+    window.clearInterval(timer);
+    let frame = 0;
+    timer = window.setInterval(function () {
+      code.textContent = original.split('').map(function (char) {
+        return char === ' ' ? ' ' : (Math.random() > 0.5 ? '1' : '0');
+      }).join('');
+      frame += 1;
+      if (frame >= 10) {
+        window.clearInterval(timer);
+        code.textContent = original;
+      }
+    }, 55);
+  }
+
+  function reset() {
+    window.clearInterval(timer);
+    code.textContent = original;
+  }
+
+  strip.addEventListener('mouseenter', scramble);
+  strip.addEventListener('focus', scramble);
+  strip.addEventListener('mouseleave', reset);
+  strip.addEventListener('blur', reset);
+})();
+
+/* ------------------------------------------------------------ Keyboard easter egg */
+(function easterEgg() {
+  const secret = 'dasmad';
+  let buffer = '';
+  let lastOpen = 0;
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const el = e.target;
+    if (el && typeof el.matches === 'function' && (el.matches('input, textarea, select') || el.isContentEditable)) return;
+    if (!/^[a-zA-Z]$/.test(e.key)) { buffer = ''; return; }
+
+    buffer = (buffer + e.key.toLowerCase()).slice(-secret.length);
+    if (buffer !== secret) return;
+
+    buffer = '';
+    if (Date.now() - lastOpen < 2500) return;
+    lastOpen = Date.now();
+    window.open(CONFIG.portfolio, '_blank', 'noopener,noreferrer');
+    track('Easter Egg', { term: secret });
+  });
 })();
 
 /* ------------------------------------------------------------ Mobile menu */
