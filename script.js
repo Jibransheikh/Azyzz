@@ -1,0 +1,181 @@
+/* ============================================================
+   A-ZYZZ  |  script.js
+   Static site behaviours. No dependencies.
+   ============================================================ */
+
+/* ------------------------------------------------------------ Config */
+/* Replace BACKUP_ENDPOINT with your Formspree, Google Sheets or form
+   endpoint. While it still contains [YOUR_FORM_ID] the backup step is
+   skipped and the enquiry still goes to WhatsApp.                   */
+const CONFIG = {
+  whatsapp: 'https://wa.me/254748116805',
+  instagram: 'https://www.instagram.com/azyzz_2.0/',
+  tiktok: 'https://www.tiktok.com/@[YOUR_TIKTOK_HANDLE]',
+  backupEndpoint: 'https://formspree.io/f/[YOUR_FORM_ID]'
+};
+
+const PREFILL = 'Hi Aziz, I would like to book a free 15-minute call.';
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ------------------------------------------------------------ Analytics placeholder
+   Uncomment the Plausible snippet in index.html and set your domain, then
+   these events are picked up automatically. Meta Pixel: replace [META_PIXEL_ID]. */
+function track(name, props) {
+  if (typeof window.plausible === 'function') {
+    window.plausible(name, { props: props || {} });
+  }
+}
+
+/* ------------------------------------------------------------ WhatsApp links */
+(function wireWhatsApp() {
+  const prefill = '?text=' + encodeURIComponent(PREFILL);
+  document.querySelectorAll('[data-wa]').forEach(function (el) {
+    el.href = CONFIG.whatsapp + prefill;
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener noreferrer');
+    el.addEventListener('click', function () {
+      track('WhatsApp Click', { source: el.dataset.wa || 'link' });
+    });
+  });
+})();
+
+/* ------------------------------------------------------------ Tracked CTAs */
+document.querySelectorAll('[data-track]').forEach(function (el) {
+  el.addEventListener('click', function () {
+    if (el.hasAttribute('data-wa')) return;
+    track('CTA Click', { label: el.dataset.track });
+  });
+});
+
+/* ------------------------------------------------------------ Mobile menu */
+(function mobileMenu() {
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('mobileMenu');
+  if (!toggle || !menu) return;
+
+  function close() {
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  }
+
+  toggle.addEventListener('click', function () {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', close);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+
+/* ------------------------------------------------------------ Interest buttons */
+document.querySelectorAll('[data-interest]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    const select = document.getElementById('interest');
+    if (select) select.value = button.dataset.interest;
+    document.getElementById('contact').scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+    const name = document.getElementById('name');
+    if (name) window.setTimeout(function () { name.focus({ preventScroll: true }); }, 500);
+    track('CTA Click', { label: 'Waitlist / interest: ' + button.dataset.interest });
+  });
+});
+
+/* ------------------------------------------------------------ Enquiry form */
+(function enquiryForm() {
+  const form = document.getElementById('enquiryForm');
+  if (!form) return;
+
+  const error = document.getElementById('formError');
+  const success = document.getElementById('formSuccess');
+
+  function value(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    success.classList.remove('show');
+
+    const name = value('name');
+    const phone = value('phone');
+    if (!name || !phone) {
+      error.textContent = 'Add your name and WhatsApp number so I can reply.';
+      return;
+    }
+    error.textContent = '';
+
+    const payload = {
+      name: name,
+      whatsapp: phone,
+      main_goal: value('goal'),
+      interested_in: value('interest'),
+      experience: value('experience'),
+      location: value('location'),
+      best_time: value('time')
+    };
+
+    const message = [
+      PREFILL,
+      '',
+      'Name: ' + payload.name,
+      'WhatsApp: ' + payload.whatsapp,
+      'Main goal: ' + payload.main_goal,
+      'Interested in: ' + payload.interested_in,
+      'Experience: ' + payload.experience,
+      'Preferred location: ' + payload.location,
+      'Best time: ' + payload.best_time
+    ].join('\n');
+
+    /* Backup lead store, when configured */
+    if (CONFIG.backupEndpoint.indexOf('[YOUR_FORM_ID]') === -1) {
+      fetch(CONFIG.backupEndpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(function () { /* WhatsApp still delivers the lead */ });
+    }
+
+    /* Open WhatsApp with the details ready to send */
+    const url = CONFIG.whatsapp + '?text=' + encodeURIComponent(message);
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    track('Form Submit', { interest: payload.interested_in });
+    success.textContent = 'Thanks, ' + name + '. Your WhatsApp message is ready. I reply within 24 hours.';
+    success.classList.add('show');
+    form.reset();
+    if (!REDUCED_MOTION) success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();
+
+/* ------------------------------------------------------------ Scroll reveal */
+(function reveal() {
+  const items = document.querySelectorAll('.reveal');
+  if (REDUCED_MOTION || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(function (el) { observer.observe(el); });
+})();
+
+/* ------------------------------------------------------------ Year */
+document.getElementById('year').textContent = new Date().getFullYear();
