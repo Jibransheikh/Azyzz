@@ -183,6 +183,54 @@ document.querySelectorAll('[data-track]').forEach(function (el) {
   });
 })();
 
+/* ------------------------------------------------------------ Package tabs */
+(function packageTabs() {
+  const tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  if (!tabs.length) return;
+
+  function select(tab, focus) {
+    tabs.forEach(function (item) {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      const panel = document.getElementById(item.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !active;
+    });
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      select(tab, false);
+      track('Package Tab', { package: tab.textContent.trim() });
+    });
+    tab.addEventListener('keydown', function (e) {
+      let next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(index + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(index - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (!next) return;
+      e.preventDefault();
+      select(next, true);
+    });
+  });
+})();
+
+/* ------------------------------------------------------------ Back to top */
+(function backToTop() {
+  const button = document.getElementById('scrollTop');
+  if (!button) return;
+
+  function update() { button.classList.toggle('show', window.scrollY > 400); }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  button.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+    track('Back to Top');
+  });
+})();
+
 /* ------------------------------------------------------------ Mobile menu */
 (function mobileMenu() {
   const toggle = document.getElementById('menuToggle');
