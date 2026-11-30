@@ -11,7 +11,8 @@ const CONFIG = {
   whatsapp: 'https://wa.me/254748116805',
   instagram: 'https://www.instagram.com/azyzz_2.0/',
   tiktok: 'https://www.tiktok.com/@[YOUR_TIKTOK_HANDLE]',
-  backupEndpoint: 'https://formspree.io/f/[YOUR_FORM_ID]'
+  backupEndpoint: 'https://formspree.io/f/[YOUR_FORM_ID]',
+  usdToKes: '[USD_TO_KES_RATE]'
 };
 
 const PREFILL = 'Hi Aziz, I would like to book a free 15-minute call.';
@@ -46,6 +47,53 @@ document.querySelectorAll('[data-track]').forEach(function (el) {
     track('CTA Click', { label: el.dataset.track });
   });
 });
+
+/* ------------------------------------------------------------ Currency toggle */
+(function currencyToggle() {
+  const buttons = document.querySelectorAll('[data-currency]');
+  const values = document.querySelectorAll('[data-currency-value]');
+  if (!buttons.length || !values.length) return;
+
+  const rate = Number(CONFIG.usdToKes);
+  const rateReady = Number.isFinite(rate) && rate > 0;
+  const note = document.getElementById('rateNote');
+  let saved;
+
+  try { saved = localStorage.getItem('azyzz-currency'); } catch (_) {}
+  if (saved !== 'kes' && saved !== 'usd') saved = rateReady ? 'kes' : 'usd';
+
+  function money(usd, currency) {
+    if (currency === 'usd') return '$' + usd.toLocaleString('en-US');
+    if (!rateReady) return 'KES [USD_TO_KES_RATE × ' + usd + ']';
+    return 'KES ' + Math.round(usd * rate).toLocaleString('en-KE');
+  }
+
+  function render(currency) {
+    values.forEach(function (el) {
+      el.textContent = money(Number(el.dataset.usd), currency);
+    });
+    buttons.forEach(function (btn) {
+      const active = btn.dataset.currency === currency;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    if (note) {
+      note.textContent = rateReady
+        ? 'KES shown at ' + rate.toLocaleString('en-KE') + ' per US$1.'
+        : 'KES rate: [USD_TO_KES_RATE] per US$1.';
+    }
+    try { localStorage.setItem('azyzz-currency', currency); } catch (_) {}
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      render(btn.dataset.currency);
+      track('Currency Toggle', { currency: btn.dataset.currency.toUpperCase() });
+    });
+  });
+
+  render(saved);
+})();
 
 /* ------------------------------------------------------------ Mobile menu */
 (function mobileMenu() {

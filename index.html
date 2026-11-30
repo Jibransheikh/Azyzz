@@ -32,7 +32,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
   <script type="application/ld+json">
@@ -204,16 +204,21 @@
           <span class="eyebrow">Packages</span>
           <h2 class="section-title" id="packagesTitle">Choose your length.</h2>
           <p class="section-lead">Everything is customised on the free call. The 90-day option is recommended because real, feasible results take about 90 days.</p>
+          <div class="price-toggle" role="group" aria-label="Choose price currency">
+            <button type="button" data-currency="kes" aria-pressed="false">KES</button>
+            <button type="button" data-currency="usd" aria-pressed="true" class="active">USD</button>
+          </div>
+          <p class="rate-note" id="rateNote" aria-live="polite">KES rate: [USD_TO_KES_RATE] per US$1.</p>
         </div>
         <div class="packages">
           <article class="package reveal">
             <span class="tag">Short stay</span>
             <h3>Short Stay</h3>
-            <div class="price">[PRICE]</div>
+            <div class="price"><span data-usd="25" data-currency-value>$25</span><span class="price-unit">per session</span></div>
             <ul>
               <li>For visitors or anyone with 1 to 4 weeks.</li>
               <li>A focused kickstart, reset or maintenance plan.</li>
-              <li>Priced per session or per week.</li>
+              <li>Weekly option: <span data-usd="45" data-currency-value>$45</span>.</li>
             </ul>
             <a href="#contact" class="btn btn-ghost" data-track="Short Stay enquire">Book a free call</a>
           </article>
@@ -221,7 +226,7 @@
           <article class="package reveal">
             <span class="tag">Flexible</span>
             <h3>Custom</h3>
-            <div class="price">from [PRICE]</div>
+            <div class="price">from <span data-usd="25" data-currency-value>$25</span><span class="price-unit">per session</span></div>
             <ul>
               <li>Anything in between a week and 90 days.</li>
               <li>Built together on the free call.</li>
@@ -233,7 +238,7 @@
           <article class="package recommended reveal">
             <span class="tag">Recommended · Best results</span>
             <h3>90-Day Transformation</h3>
-            <div class="price">[PRICE or from KES X]</div>
+            <div class="price"><span data-usd="100" data-currency-value>$100</span><span class="price-unit">per month · 3 days/week</span></div>
             <ul>
               <li>Full programme and nutrition guidance.</li>
               <li>[MEAL PLAN / MEALS].</li>
@@ -241,11 +246,12 @@
               <li>WhatsApp support within [X] hours.</li>
               <li>Reviews at day 30, 60 and 90.</li>
             </ul>
-            <p class="risk-note">Save [SAVING] compared with paying week by week.</p>
+            <p class="risk-note">About <span data-usd="200" data-currency-value>$200</span> less than 12 single sessions each month.</p>
             <a href="#contact" class="btn" data-track="90 Day enquire">Book a free call</a>
           </article>
         </div>
         <p class="packages-note reveal">Not sure how long you need? Most clients start with 90 days. Short on time? I'll build something that works for your week.</p>
+        <p class="policy-note reveal">Cancel or postpone with 24 hours’ notice. No charge, no upcharge.</p>
       </div>
     </section>
 
@@ -357,13 +363,13 @@
           <p class="section-lead">Everything you might want to ask before we talk.</p>
         </div>
         <div class="faq reveal">
-          <details><summary>How much does it cost?</summary><p>Investment depends on your goal, location and length of programme. You'll get a clear quote on the free call, before you commit.</p></details>
+          <details><summary>How much does it cost?</summary><p>General 1-on-1 starts at <span data-usd="25" data-currency-value>$25</span>. Weekly is <span data-usd="45" data-currency-value>$45</span>. Monthly, 3 days a week, is <span data-usd="100" data-currency-value>$100</span>. Use the toggle above the packages to see KES.</p></details>
           <details><summary>Where do we train?</summary><p>At your home, at a gym in Nairobi, or online. We choose together based on your goal and schedule.</p></details>
           <details><summary>I'm a beginner. Is that okay?</summary><p>Yes. Most people start with the basics done well. I coach ages 15 to 70, and every plan starts from your current level.</p></details>
           <details><summary>What ages do you coach?</summary><p>15 to 70. Clients under 18 train with guardian consent.</p></details>
           <details><summary>What if I have an injury or medical condition?</summary><p>We start with a health screen. When relevant, I'll ask for doctor clearance before we train. Safety comes first.</p></details>
           <details><summary>I'm only in Nairobi for a short time. Can you still help?</summary><p>Yes. Short Stay is built for 1 to 4 weeks. You get a focused kickstart, reset or maintenance plan.</p></details>
-          <details><summary>What is your cancellation policy?</summary><p>[POLICY]</p></details>
+          <details><summary>What is your cancellation policy?</summary><p>Cancel at least 24 hours before your session and there is no charge. I'm happy to postpone instead, also at no extra cost. Just message me on WhatsApp as soon as you know.</p></details>
           <details><summary>What happens on the free call?</summary><p>Fifteen minutes. We talk about where you are, where you want to get to and whether I'm the right coach for you. No pressure.</p></details>
           <details><summary>How fast do you reply?</summary><p>Within 24 hours, usually sooner on WhatsApp.</p></details>
         </div>
@@ -461,7 +467,7 @@
         <div class="footer-meta">
           <p>© <span id="year">2026</span> Aziz · Nairobi, Kenya</p>
           <p>Your details are only used to reply to your enquiry.</p>
-          <p><a class="collab" href="https://binboi.biz" target="_blank" rel="noopener noreferrer" data-track="BINBOI link">Made in collaboration with BINBOI Studio</a></p>
+          <p><a class="dasmad-link" href="https://jibransheikh.binboi.biz" target="_blank" rel="noopener noreferrer" aria-label="dasmad — Jibran Sheikh's portfolio" data-track="Portfolio link"><span class="dasmad-word">dasmad</span><span class="dasmad-hint" aria-hidden="true">Jibran Sheikh · portfolio ↗</span></a></p>
         </div>
       </div>
       <nav class="footer-links" aria-label="Footer links">
@@ -471,6 +477,10 @@
         <a href="https://www.tiktok.com/@[YOUR_TIKTOK_HANDLE]" target="_blank" rel="noopener noreferrer" aria-label="Aziz on TikTok">TikTok</a>
       </nav>
     </div>
+    <a class="binary-strip" href="https://binboi.biz" target="_blank" rel="noopener noreferrer" aria-label="01000010 01001001 01001110 01000010 01001011 01001001 — Built in collaboration with BIN BOI Studio" data-track="BINBOI link">
+      <span class="binary-code" aria-hidden="true">01000010 01001001 01001110 01000010 01001011 01001001</span>
+      <span class="binary-reveal" aria-hidden="true">Built in collaboration with BIN BOI Studio ↗</span>
+    </a>
   </footer>
 
   <a class="floating-wa" href="https://wa.me/254748116805" data-wa="floating" data-track="Floating WhatsApp" aria-label="Message Aziz on WhatsApp">
