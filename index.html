@@ -109,7 +109,7 @@
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">
           <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
         </button>
-        <a href="#contact" class="btn btn-sm book-pill" data-track="Header book call"><span class="avatar" aria-hidden="true">AZ</span>Book a free call</a>
+        <a href="#contact" class="btn btn-sm" data-track="Header book call">Book a free call</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span></button>
       </div>
     </div>
@@ -147,13 +147,6 @@
         </div>
       </div>
     </section>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>Aesthetic</span><span class="ticker-dot"></span><span>Strong</span><span class="ticker-dot"></span><span>Sustainable</span><span class="ticker-dot"></span><span>Built around you</span><span class="ticker-dot"></span>
-        <span>Aesthetic</span><span class="ticker-dot"></span><span>Strong</span><span class="ticker-dot"></span><span>Sustainable</span><span class="ticker-dot"></span><span>Built around you</span><span class="ticker-dot"></span>
-      </div>
-    </div>
 
     <!-- ============================ STATS ============================ -->
     <div class="stats" role="group" aria-label="Coaching at a glance">
@@ -229,60 +222,69 @@
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">Packages</span>
-          <h2 class="section-title" id="packagesTitle">Choose your length.</h2>
-          <p class="section-lead">Everything is customised on the free call. The 90-day option is recommended because real, feasible results take about 90 days.</p>
-          <div class="price-toggle" role="group" aria-label="Choose price currency">
-            <button type="button" data-currency="kes" aria-pressed="false">KES</button>
-            <button type="button" data-currency="usd" aria-pressed="true" class="active">USD</button>
-          </div>
-          <p class="rate-note" id="rateNote" aria-live="polite">KES rate: [USD_TO_KES_RATE] per US$1.</p>
+          <h2 class="section-title" id="packagesTitle">Clear prices. Real value.</h2>
+          <p class="section-lead">All prices in KES. Everything is built around you on the free call. The 90-day option is recommended because lasting change takes time.</p>
         </div>
         <div class="tab-list" role="tablist" aria-label="Choose a package">
-          <button type="button" role="tab" id="tab-short" aria-controls="panel-short" aria-selected="false" tabindex="-1">Short Stay</button>
-          <button type="button" role="tab" id="tab-custom" aria-controls="panel-custom" aria-selected="false" tabindex="-1">Custom</button>
+          <button type="button" role="tab" id="tab-single" aria-controls="panel-single" aria-selected="false" tabindex="-1">Single</button>
+          <button type="button" role="tab" id="tab-weekly" aria-controls="panel-weekly" aria-selected="false" tabindex="-1">Weekly</button>
+          <button type="button" role="tab" id="tab-monthly" aria-controls="panel-monthly" aria-selected="false" tabindex="-1">Monthly</button>
           <button type="button" role="tab" id="tab-90" aria-controls="panel-90" aria-selected="true" tabindex="0">90-Day <span class="tab-badge">Recommended</span></button>
         </div>
         <div class="packages">
-          <article class="package tab-panel" role="tabpanel" id="panel-short" aria-labelledby="tab-short" tabindex="0" hidden>
-            <span class="tag">Short stay</span>
-            <h3>Short Stay</h3>
-            <div class="price"><span data-usd="25" data-currency-value>$25</span><span class="price-unit">per session</span></div>
+          <article class="package tab-panel" role="tabpanel" id="panel-single" aria-labelledby="tab-single" tabindex="0" hidden>
+            <span class="tag">One-off</span>
+            <h3>Single 1:1 Session</h3>
+            <div class="price">KES 2,500<span class="price-unit">per 1-on-1 session</span></div>
             <ul>
-              <li>For visitors or anyone with 1 to 4 weeks.</li>
-              <li>A focused kickstart, reset or maintenance plan.</li>
-              <li>Weekly option: <span data-usd="45" data-currency-value>$45</span>.</li>
+              <li>One focused session built around your goal.</li>
+              <li>Training, nutrition or meal planning, depending on what you need.</li>
+              <li>At home, at a gym in Nairobi, or online.</li>
             </ul>
-            <a href="#contact" class="btn btn-ghost" data-track="Short Stay enquire">Book a free call</a>
+            <a href="#contact" class="btn btn-ghost" data-track="Single enquire">Book a free call</a>
           </article>
 
-          <article class="package tab-panel" role="tabpanel" id="panel-custom" aria-labelledby="tab-custom" tabindex="0" hidden>
-            <span class="tag">Flexible</span>
-            <h3>Custom</h3>
-            <div class="price">from <span data-usd="25" data-currency-value>$25</span><span class="price-unit">per session</span></div>
+          <article class="package tab-panel" role="tabpanel" id="panel-weekly" aria-labelledby="tab-weekly" tabindex="0" hidden>
+            <span class="tag">3 sessions</span>
+            <h3>Weekly</h3>
+            <div class="price">KES 6,500<span class="price-unit">3 sessions · about KES 2,167 each</span></div>
             <ul>
-              <li>Anything in between a week and 90 days.</li>
-              <li>Built together on the free call.</li>
-              <li>Training, nutrition and location, all flexible.</li>
+              <li>A focused week of coaching, check-ins and adjustments.</li>
+              <li>Ideal for a reset, a kickstart or a short stay in Nairobi.</li>
+              <li>Built around your schedule and location.</li>
             </ul>
-            <a href="#contact" class="btn btn-ghost" data-track="Custom enquire">Book a free call</a>
+            <p class="saving">KES 1,000 less than 3 single sessions.</p>
+            <a href="#contact" class="btn btn-ghost" data-track="Weekly enquire">Book a free call</a>
+          </article>
+
+          <article class="package tab-panel" role="tabpanel" id="panel-monthly" aria-labelledby="tab-monthly" tabindex="0" hidden>
+            <span class="tag">12 sessions</span>
+            <h3>Monthly</h3>
+            <div class="price">KES 24,000<span class="price-unit">12 sessions · KES 2,000 each</span></div>
+            <ul>
+              <li>Three sessions a week with a plan that adapts as you go.</li>
+              <li>Nutrition guidance and [MEAL PLAN / MEALS].</li>
+              <li>Weekly check-ins and a clear progress tracker.</li>
+            </ul>
+            <p class="saving">KES 6,000 less than 12 single sessions.</p>
+            <a href="#contact" class="btn btn-ghost" data-track="Monthly enquire">Book a free call</a>
           </article>
 
           <article class="package recommended tab-panel" role="tabpanel" id="panel-90" aria-labelledby="tab-90" tabindex="0">
-            <span class="tag">Recommended · Best results</span>
+            <span class="tag">Recommended · Best value</span>
             <h3>90-Day Transformation</h3>
-            <div class="price"><span data-usd="100" data-currency-value>$100</span><span class="price-unit">per month · 3 days/week</span></div>
+            <div class="price">KES 66,000<span class="price-unit">36 sessions across 12 weeks · about KES 1,833 each</span></div>
             <ul>
-              <li>Full programme and nutrition guidance.</li>
-              <li>[MEAL PLAN / MEALS].</li>
-              <li>Weekly check-ins and progress tracker.</li>
-              <li>WhatsApp support within [X] hours.</li>
-              <li>Reviews at day 30, 60 and 90.</li>
+              <li>Full programme, nutrition guidance and [MEAL PLAN / MEALS].</li>
+              <li>Three sessions a week, weekly check-ins and WhatsApp support within [X] hours.</li>
+              <li>Progress tracking and reviews at day 30, 60 and 90, with real adjustments.</li>
             </ul>
-            <p class="risk-note">About <span data-usd="200" data-currency-value>$200</span> less than 12 single sessions each month.</p>
+            <p class="saving">KES 24,000 less than 36 single sessions.</p>
             <a href="#contact" class="btn" data-track="90 Day enquire">Book a free call</a>
           </article>
         </div>
-        <p class="packages-note reveal">Not sure how long you need? Most clients start with 90 days. Short on time? I'll build something that works for your week.</p>
+        <p class="freebies-note reveal">Extras at no charge: [LIST YOUR FREEBIES]</p>
+        <p class="packages-note reveal">Not sure how long you need? Most clients start with 90 days. Short on time? A single session or weekly block still gets you moving.</p>
         <p class="policy-note reveal">Cancel or postpone with 24 hours’ notice. No charge, no upcharge.</p>
       </div>
     </section>
@@ -406,12 +408,12 @@
           <p class="section-lead">Everything you might want to ask before we talk.</p>
         </div>
         <div class="faq reveal">
-          <details><summary>How much does it cost?</summary><p>General 1-on-1 starts at <span data-usd="25" data-currency-value>$25</span>. Weekly is <span data-usd="45" data-currency-value>$45</span>. Monthly, 3 days a week, is <span data-usd="100" data-currency-value>$100</span>. Use the toggle above the packages to see KES.</p></details>
+          <details><summary>How much does it cost?</summary><p>A single 1-on-1 session is KES 2,500. Weekly is KES 6,500 for 3 sessions, monthly is KES 24,000 for 12, and 90 days is KES 66,000 for 36 sessions across 12 weeks. Packages cost less per session, and extras are at no charge.</p></details>
           <details><summary>Where do we train?</summary><p>At your home, at a gym in Nairobi, or online. We choose together based on your goal and schedule.</p></details>
           <details><summary>I'm a beginner. Is that okay?</summary><p>Yes. Most people start with the basics done well. I coach ages 15 to 70, and every plan starts from your current level.</p></details>
           <details><summary>What ages do you coach?</summary><p>15 to 70. Clients under 18 train with guardian consent.</p></details>
           <details><summary>What if I have an injury or medical condition?</summary><p>We start with a health screen. When relevant, I'll ask for doctor clearance before we train. Safety comes first.</p></details>
-          <details><summary>I'm only in Nairobi for a short time. Can you still help?</summary><p>Yes. Short Stay is built for 1 to 4 weeks. You get a focused kickstart, reset or maintenance plan.</p></details>
+          <details><summary>I'm only in Nairobi for a short time. Can you still help?</summary><p>Yes. A single session or a weekly block is built for short stays. You get a focused kickstart, reset or maintenance plan.</p></details>
           <details><summary>What is your cancellation policy?</summary><p>Cancel at least 24 hours before your session and there is no charge. I'm happy to postpone instead, also at no extra cost. Just message me on WhatsApp as soon as you know.</p></details>
           <details><summary>What happens on the free call?</summary><p>Fifteen minutes. We talk about where you are, where you want to get to and whether I'm the right coach for you. No pressure.</p></details>
           <details><summary>How fast do you reply?</summary><p>Within 24 hours, usually sooner on WhatsApp.</p></details>
@@ -427,12 +429,19 @@
           <h2 class="section-title" id="contactTitle">Let's talk.</h2>
           <p class="section-lead contact-lead">Tell me where you are and where you want to get to. I'll tell you honestly how I can help.</p>
           <p class="risk-note">Free 15-minute call. No pressure, no obligation.</p>
-          <div class="contact-list">
-            <a href="https://wa.me/254748116805" data-wa="contact" data-track="Contact WhatsApp">WhatsApp · fastest <span>+254 748 116805 ↗</span></a>
-            <a href="tel:+254748116805" data-track="Contact call">Call Aziz <span>+254 748 116805 ↗</span></a>
-            <a href="https://www.instagram.com/azyzz_2.0/" target="_blank" rel="noopener noreferrer" aria-label="Aziz on Instagram">Instagram <span>@azyzz_2.0 ↗</span></a>
-            <a href="https://www.tiktok.com/@[YOUR_TIKTOK_HANDLE]" target="_blank" rel="noopener noreferrer" aria-label="Aziz on TikTok">TikTok <span>@[YOUR_TIKTOK_HANDLE] ↗</span></a>
+          <div class="contact-actions">
+            <a class="contact-card" href="https://wa.me/254748116805" data-wa="contact" data-track="Contact WhatsApp">
+              <span class="contact-card-label">Fastest reply</span>
+              <strong>WhatsApp</strong>
+              <span class="contact-card-detail">+254 748 116805 ↗</span>
+            </a>
+            <a class="contact-card" href="tel:+254748116805" data-track="Contact call">
+              <span class="contact-card-label">Talk it through</span>
+              <strong>Call Aziz</strong>
+              <span class="contact-card-detail">+254 748 116805 ↗</span>
+            </a>
           </div>
+          <p class="contact-note">Bookings and enquiries happen on WhatsApp or by call.</p>
         </div>
 
         <div class="reveal">
@@ -456,8 +465,9 @@
               <div class="field">
                 <label for="interest">Interested in</label>
                 <select id="interest" name="interest">
-                  <option value="Short Stay">Short Stay</option>
-                  <option value="Custom">Custom</option>
+                  <option value="Single 1:1 Session">Single 1:1 Session</option>
+                  <option value="Weekly (3 sessions)">Weekly (3 sessions)</option>
+                  <option value="Monthly (12 sessions)">Monthly (12 sessions)</option>
                   <option value="90-Day Transformation">90-Day Transformation</option>
                   <option value="Online Coaching">Online Coaching</option>
                   <option value="Group Training">Group Training</option>

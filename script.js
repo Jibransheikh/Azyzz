@@ -4,7 +4,7 @@
    ============================================================ */
 
 /* ------------------------------------------------------------ Config */
-/* Replace BACKUP_ENDPOINT with your Formspree, Google Sheets or form
+/* Replace backupEndpoint with your Formspree, Google Sheets or form
    endpoint. While it still contains [YOUR_FORM_ID] the backup step is
    skipped and the enquiry still goes to WhatsApp.                   */
 const CONFIG = {
@@ -12,7 +12,6 @@ const CONFIG = {
   instagram: 'https://www.instagram.com/azyzz_2.0/',
   tiktok: 'https://www.tiktok.com/@[YOUR_TIKTOK_HANDLE]',
   backupEndpoint: 'https://formspree.io/f/[YOUR_FORM_ID]',
-  usdToKes: '[USD_TO_KES_RATE]',
   portfolio: 'https://jibransheikh.binboi.biz'
 };
 
@@ -49,53 +48,6 @@ document.querySelectorAll('[data-track]').forEach(function (el) {
   });
 });
 
-/* ------------------------------------------------------------ Currency toggle */
-(function currencyToggle() {
-  const buttons = document.querySelectorAll('[data-currency]');
-  const values = document.querySelectorAll('[data-currency-value]');
-  if (!buttons.length || !values.length) return;
-
-  const rate = Number(CONFIG.usdToKes);
-  const rateReady = Number.isFinite(rate) && rate > 0;
-  const note = document.getElementById('rateNote');
-  let saved;
-
-  try { saved = localStorage.getItem('azyzz-currency'); } catch (_) {}
-  if (saved !== 'kes' && saved !== 'usd') saved = rateReady ? 'kes' : 'usd';
-
-  function money(usd, currency) {
-    if (currency === 'usd') return '$' + usd.toLocaleString('en-US');
-    if (!rateReady) return 'KES [USD_TO_KES_RATE × ' + usd + ']';
-    return 'KES ' + Math.round(usd * rate).toLocaleString('en-KE');
-  }
-
-  function render(currency) {
-    values.forEach(function (el) {
-      el.textContent = money(Number(el.dataset.usd), currency);
-    });
-    buttons.forEach(function (btn) {
-      const active = btn.dataset.currency === currency;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
-    if (note) {
-      note.textContent = rateReady
-        ? 'KES shown at ' + rate.toLocaleString('en-KE') + ' per US$1.'
-        : 'KES rate: [USD_TO_KES_RATE] per US$1.';
-    }
-    try { localStorage.setItem('azyzz-currency', currency); } catch (_) {}
-  }
-
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      render(btn.dataset.currency);
-      track('Currency Toggle', { currency: btn.dataset.currency.toUpperCase() });
-    });
-  });
-
-  render(saved);
-})();
-
 /* ------------------------------------------------------------ Theme toggle */
 (function themeToggle() {
   const root = document.documentElement;
@@ -113,7 +65,7 @@ document.querySelectorAll('[data-track]').forEach(function (el) {
     button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     if (icon) icon.textContent = dark ? '☀' : '☾';
     if (label) label.textContent = dark ? 'Light' : 'Dark';
-    if (meta) meta.setAttribute('content', dark ? '#0a0a0a' : '#f5f2ea');
+    if (meta) meta.setAttribute('content', dark ? '#0a0a0a' : '#f2efe6');
     try { localStorage.setItem('azyzz-theme', theme); } catch (_) {}
   }
 
