@@ -65,7 +65,7 @@ document.querySelectorAll('[data-track]').forEach(function (el) {
     button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     if (icon) icon.textContent = dark ? '☀' : '☾';
     if (label) label.textContent = dark ? 'Light' : 'Dark';
-    if (meta) meta.setAttribute('content', dark ? '#0a0a0a' : '#f2efe6');
+    if (meta) meta.setAttribute('content', dark ? '#11100d' : '#f7f3ec');
     try { localStorage.setItem('azyzz-theme', theme); } catch (_) {}
   }
 
@@ -132,40 +132,6 @@ document.querySelectorAll('[data-track]').forEach(function (el) {
     lastOpen = Date.now();
     window.open(CONFIG.portfolio, '_blank', 'noopener,noreferrer');
     track('Easter Egg', { term: secret });
-  });
-})();
-
-/* ------------------------------------------------------------ Package tabs */
-(function packageTabs() {
-  const tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  if (!tabs.length) return;
-
-  function select(tab, focus) {
-    tabs.forEach(function (item) {
-      const active = item === tab;
-      item.setAttribute('aria-selected', String(active));
-      item.tabIndex = active ? 0 : -1;
-      const panel = document.getElementById(item.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !active;
-    });
-    if (focus) tab.focus();
-  }
-
-  tabs.forEach(function (tab, index) {
-    tab.addEventListener('click', function () {
-      select(tab, false);
-      track('Package Tab', { package: tab.textContent.trim() });
-    });
-    tab.addEventListener('keydown', function (e) {
-      let next = null;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(index + 1) % tabs.length];
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(index - 1 + tabs.length) % tabs.length];
-      else if (e.key === 'Home') next = tabs[0];
-      else if (e.key === 'End') next = tabs[tabs.length - 1];
-      if (!next) return;
-      e.preventDefault();
-      select(next, true);
-    });
   });
 })();
 

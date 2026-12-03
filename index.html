@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,24 +25,24 @@
   <meta name="twitter:image" content="https://azyzz.binboi.biz/assets/progress-2026.webp" />
   <meta name="twitter:image:alt" content="Aziz, founder of A-ZYZZ, personal trainer in Nairobi" />
 
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#f7f3ec" />
   <meta name="format-detection" content="telephone=no" />
   <script data-theme-init>
     (function () {
       try {
         var theme = localStorage.getItem('azyzz-theme');
-        if (!theme) theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (theme !== 'light' && theme !== 'dark') theme = 'light';
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' fill='%23ff3b30' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f3ec'/%3E%3Ccircle cx='52' cy='13' r='5' fill='%23ff3b30'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-weight='700' font-size='31' fill='%2317150f' text-anchor='middle'%3EAZ%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
   <script type="application/ld+json">
@@ -94,7 +94,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ============================ HEADER ============================ -->
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="header-inner">
       <a href="#top" class="brand" aria-label="A-ZYZZ home">A-ZYZZ</a>
       <nav class="nav-links" aria-label="Primary navigation">
@@ -104,12 +104,10 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <a class="wa-link" href="https://wa.me/254748116805" data-wa="header" data-track="Header WhatsApp" aria-label="Message Aziz on WhatsApp">WhatsApp</a>
-        <a class="call-link" href="tel:+254748116805">Call Aziz</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">
           <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
         </button>
-        <a href="#contact" class="btn btn-sm" data-track="Header book call">Book a free call</a>
+        <a href="#contact" class="btn btn-sm header-book" data-track="Header book call">Book a call</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span></button>
       </div>
     </div>
@@ -118,228 +116,66 @@
       <a href="#packages">Packages</a>
       <a href="#results">Results</a>
       <a href="#contact">Contact</a>
-      <a href="https://wa.me/254748116805" data-wa="mobile" data-track="Mobile WhatsApp" aria-label="Message Aziz on WhatsApp">WhatsApp</a>
-      <a href="tel:+254748116805">Call Aziz</a>
     </nav>
   </header>
 
-  <main id="top">
-    <span id="main" tabindex="-1"></span>
-
+  <main id="main" tabindex="-1">
     <!-- ============================ HERO ============================ -->
     <section class="hero" aria-labelledby="heroTitle">
       <div class="wrap hero-grid">
-        <div class="reveal">
-          <span class="eyebrow">Personal training · Nairobi &amp; online</span>
-          <h1 id="heroTitle"><span>Aesthetic.</span><span>Strong.</span><span>Sustainable.</span></h1>
-          <p class="hero-sub">I'm Aziz. I build training, nutrition and meal plans around you, whether you're here for a week or ready for a full 90-day transformation.</p>
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Personal training · Nairobi &amp; online</p>
+          <h1 id="heroTitle"><span>I'm Aziz.</span> <span>I build strength that lasts.</span></h1>
+          <p class="hero-sub">Training, nutrition and meals in one plan, shaped around your body, your schedule and your goal. In person in Nairobi or online.</p>
+          <p class="hero-tagline">Aesthetic. Strong. Sustainable.</p>
           <div class="hero-actions">
             <a href="#contact" class="btn" data-track="Hero book call">Book a free 15-minute call</a>
-            <a href="#how" class="text-link">See how it works <span aria-hidden="true">→</span></a>
+            <a href="#results" class="text-link">See the results <span aria-hidden="true">→</span></a>
           </div>
-          <p class="risk-note">Free 15-minute call. No pressure, no obligation.</p>
-          <div class="chips" aria-label="Coaching details">
-            <span class="chip">[N] clients coached</span>
-            <span class="chip">Nairobi &amp; online</span>
-            <span class="chip">[CERTIFICATION NAME] · in progress</span>
-            <span class="chip">Ages 15 to 70</span>
-          </div>
+          <p class="hero-note">Free 15-minute call. No pressure, no obligation.</p>
+          <ul class="hero-details" aria-label="Coaching details">
+            <li>Nairobi &amp; online</li>
+            <li>Ages 15 to 70</li>
+            <li>[CERTIFICATION NAME] · in progress</li>
+          </ul>
         </div>
+        <figure class="hero-portrait reveal">
+          <img src="assets/progress-2026.webp" width="640" height="640" alt="Aziz in 2026, founder and coach at A-ZYZZ" fetchpriority="high" />
+          <figcaption><span>Aziz</span><span>Founder &amp; coach · Nairobi</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ============================ STATS ============================ -->
-    <div class="stats" role="group" aria-label="Coaching at a glance">
-      <div class="wrap stats-grid">
-        <div class="stat reveal"><strong>[N]+</strong><span>clients coached</span></div>
-        <div class="stat reveal"><strong>[X]+</strong><span>years training</span></div>
-        <div class="stat reveal"><strong>[X]+</strong><span>qualifications</span></div>
-        <div class="stat reveal"><strong>15–70</strong><span>ages coached</span></div>
+    <!-- ============================ AT A GLANCE ============================ -->
+    <div class="proof-strip" role="group" aria-label="Coaching at a glance">
+      <div class="wrap proof-grid">
+        <div class="proof-item reveal"><strong>[N]+</strong><span>clients coached</span></div>
+        <div class="proof-item reveal"><strong>[X]+</strong><span>years training</span></div>
+        <div class="proof-item reveal"><strong>[X]+</strong><span>qualifications</span></div>
+        <div class="proof-item reveal"><strong>15–70</strong><span>ages coached</span></div>
       </div>
     </div>
 
-    <!-- ============================ A TO Z ============================ -->
-    <section class="section" aria-labelledby="azTitle">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">The name</span>
-          <h2 class="section-title" id="azTitle">A to Z, in one plan.</h2>
-          <p class="section-lead">A-ZYZZ means A to Z fitness: training, nutrition and meals in one place, with a nod to my inspiration.</p>
-        </div>
-        <div class="az-list">
-          <div class="az-item reveal"><h3>Training</h3><p>Strength and conditioning built for your body and your goal.</p></div>
-          <div class="az-item reveal"><h3>Nutrition</h3><p>Clear guidance you can actually follow at home.</p></div>
-          <div class="az-item reveal"><h3>Meals</h3><p>Practical meal plans, with meal prep on the way.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ WHO IT'S FOR ============================ -->
-    <section class="section section-tint" aria-labelledby="whoTitle">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Who I coach</span>
-          <h2 class="section-title" id="whoTitle">Built around you.</h2>
-          <p class="section-lead">Whether you've got a week or a year, the plan starts where you are.</p>
-        </div>
-        <ul class="who-list reveal">
-          <li><strong>Beginners.</strong> Start with good habits and clear coaching.</li>
-          <li><strong>Busy professionals.</strong> Short, focused sessions that fit your week.</li>
-          <li><strong>Back after a break.</strong> Rebuild safely and at your pace.</li>
-          <li><strong>Adults 40+.</strong> Strength after 40, built to protect joints and keep you capable.</li>
-        </ul>
-        <p class="who-note reveal">Not for you if you want a quick fix. I coach real, lasting change.</p>
-      </div>
-    </section>
-
-    <!-- ============================ HOW IT WORKS ============================ -->
-    <section class="section" id="how" aria-labelledby="howTitle">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">How it works</span>
-          <h2 class="section-title" id="howTitle">Four steps. No guesswork.</h2>
-          <p class="section-lead">A clear process, so you always know what comes next.</p>
-        </div>
-        <div class="steps">
-          <div class="step reveal"><span class="num">01</span><h3>Assess</h3><p>Health screen, goals and your starting point.</p></div>
-          <div class="step reveal"><span class="num">02</span><h3>Programme</h3><p>A plan built for your body, time and location.</p></div>
-          <div class="step reveal"><span class="num">03</span><h3>Coach</h3><p>Hands-on technique work and clear cues.</p></div>
-          <div class="step reveal"><span class="num">04</span><h3>Adapt</h3><p>Regular reviews and real adjustments.</p></div>
-        </div>
-        <div class="timeline reveal" aria-label="Programme timeline">
-          <span>Day 1 · assessment</span>
-          <span>Weekly check-ins</span>
-          <span>Day 30 · review</span>
-          <span>Day 60 · review</span>
-          <span>Day 90 · review</span>
-        </div>
-        <p class="retention reveal">Weekly check-ins, visible progress tracking (lifts, measurements, photos), milestone reviews and fast WhatsApp replies keep you moving.</p>
-      </div>
-    </section>
-
-    <!-- ============================ PACKAGES ============================ -->
-    <section class="section section-tint" id="packages" aria-labelledby="packagesTitle">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Packages</span>
-          <h2 class="section-title" id="packagesTitle">Clear prices. Real value.</h2>
-          <p class="section-lead">All prices in KES. Everything is built around you on the free call. The 90-day option is recommended because lasting change takes time.</p>
-        </div>
-        <div class="tab-list" role="tablist" aria-label="Choose a package">
-          <button type="button" role="tab" id="tab-single" aria-controls="panel-single" aria-selected="false" tabindex="-1">Single</button>
-          <button type="button" role="tab" id="tab-weekly" aria-controls="panel-weekly" aria-selected="false" tabindex="-1">Weekly</button>
-          <button type="button" role="tab" id="tab-monthly" aria-controls="panel-monthly" aria-selected="false" tabindex="-1">Monthly</button>
-          <button type="button" role="tab" id="tab-90" aria-controls="panel-90" aria-selected="true" tabindex="0">90-Day <span class="tab-badge">Recommended</span></button>
-        </div>
-        <div class="packages">
-          <article class="package tab-panel" role="tabpanel" id="panel-single" aria-labelledby="tab-single" tabindex="0" hidden>
-            <span class="tag">One-off</span>
-            <h3>Single 1:1 Session</h3>
-            <div class="price">KES 2,500<span class="price-unit">per 1-on-1 session</span></div>
-            <ul>
-              <li>One focused session built around your goal.</li>
-              <li>Training, nutrition or meal planning, depending on what you need.</li>
-              <li>At home, at a gym in Nairobi, or online.</li>
-            </ul>
-            <a href="#contact" class="btn btn-ghost" data-track="Single enquire">Book a free call</a>
-          </article>
-
-          <article class="package tab-panel" role="tabpanel" id="panel-weekly" aria-labelledby="tab-weekly" tabindex="0" hidden>
-            <span class="tag">3 sessions</span>
-            <h3>Weekly</h3>
-            <div class="price">KES 6,500<span class="price-unit">3 sessions · about KES 2,167 each</span></div>
-            <ul>
-              <li>A focused week of coaching, check-ins and adjustments.</li>
-              <li>Ideal for a reset, a kickstart or a short stay in Nairobi.</li>
-              <li>Built around your schedule and location.</li>
-            </ul>
-            <p class="saving">KES 1,000 less than 3 single sessions.</p>
-            <a href="#contact" class="btn btn-ghost" data-track="Weekly enquire">Book a free call</a>
-          </article>
-
-          <article class="package tab-panel" role="tabpanel" id="panel-monthly" aria-labelledby="tab-monthly" tabindex="0" hidden>
-            <span class="tag">12 sessions</span>
-            <h3>Monthly</h3>
-            <div class="price">KES 24,000<span class="price-unit">12 sessions · KES 2,000 each</span></div>
-            <ul>
-              <li>Three sessions a week with a plan that adapts as you go.</li>
-              <li>Nutrition guidance and [MEAL PLAN / MEALS].</li>
-              <li>Weekly check-ins and a clear progress tracker.</li>
-            </ul>
-            <p class="saving">KES 6,000 less than 12 single sessions.</p>
-            <a href="#contact" class="btn btn-ghost" data-track="Monthly enquire">Book a free call</a>
-          </article>
-
-          <article class="package recommended tab-panel" role="tabpanel" id="panel-90" aria-labelledby="tab-90" tabindex="0">
-            <span class="tag">Recommended · Best value</span>
-            <h3>90-Day Transformation</h3>
-            <div class="price">KES 66,000<span class="price-unit">36 sessions across 12 weeks · about KES 1,833 each</span></div>
-            <ul>
-              <li>Full programme, nutrition guidance and [MEAL PLAN / MEALS].</li>
-              <li>Three sessions a week, weekly check-ins and WhatsApp support within [X] hours.</li>
-              <li>Progress tracking and reviews at day 30, 60 and 90, with real adjustments.</li>
-            </ul>
-            <p class="saving">KES 24,000 less than 36 single sessions.</p>
-            <a href="#contact" class="btn" data-track="90 Day enquire">Book a free call</a>
-          </article>
-        </div>
-        <p class="freebies-note reveal">Extras at no charge: [LIST YOUR FREEBIES]</p>
-        <p class="packages-note reveal">Not sure how long you need? Most clients start with 90 days. Short on time? A single session or weekly block still gets you moving.</p>
-        <p class="policy-note reveal">Cancel or postpone with 24 hours’ notice. No charge, no upcharge.</p>
-      </div>
-    </section>
-
-    <!-- ============================ TRAIN WHERE ============================ -->
-    <section class="section" aria-labelledby="whereTitle">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Location</span>
-          <h2 class="section-title" id="whereTitle">Train where it works.</h2>
-          <p class="section-lead">Based in Nairobi, available in person or remotely.</p>
-        </div>
-        <div class="places">
-          <div class="place reveal"><h3>At your home</h3><p>I come to you and adapt the session to your space and equipment.</p></div>
-          <div class="place reveal"><h3>At the gym</h3><p>Hands-on technique work with a programme that makes sense.</p></div>
-          <div class="place reveal"><h3>Online</h3><p>Structured training, video feedback and regular check-ins, wherever you are.</p></div>
-        </div>
-        <div class="secondary-row">
-          <div class="place reveal"><h3>Group training</h3><p>Two to six people, with shared accountability and a plan built around the group.</p></div>
-          <div class="place reveal"><h3>Corporate &amp; events</h3><p>On-site sessions for teams, wellness days and private events in Nairobi.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ WAITLIST ============================ -->
-    <section class="waitlist" aria-labelledby="waitlistTitle">
-      <div class="wrap waitlist-inner">
-        <div>
-          <h2 id="waitlistTitle">Coming next.</h2>
-          <p>Meal prep and Coded Strength are on the way. Join the list.</p>
-        </div>
-        <button type="button" class="btn" data-interest="Waitlist" data-track="Waitlist join">Join the list</button>
-      </div>
-    </section>
-
     <!-- ============================ RESULTS ============================ -->
-    <section class="section" id="results" aria-labelledby="resultsTitle">
+    <section class="section dark-band results-band" id="results" aria-labelledby="resultsTitle">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="eyebrow">Results</span>
-          <h2 class="section-title" id="resultsTitle">Three points. One journey.</h2>
+          <p class="eyebrow">Results</p>
+          <h2 class="section-title" id="resultsTitle">2020. 2022. 2026. The work in between.</h2>
           <p class="section-lead">Not a before and after trick. Three real points in the same journey.</p>
         </div>
-        <div class="progress-grid">
-          <figure class="progress-frame reveal">
+        <div class="results-grid">
+          <figure class="result-card reveal">
             <img src="assets/progress-2020.webp" width="423" height="752" alt="Aziz in 2020, early in his training journey" loading="lazy" />
-            <figcaption><span class="year">2020</span><span class="caption">The start</span></figcaption>
+            <figcaption><span class="result-year">2020</span><span class="result-caption">The start</span></figcaption>
           </figure>
-          <figure class="progress-frame reveal">
+          <figure class="result-card reveal">
             <img src="assets/progress-2022.webp" width="423" height="752" alt="Aziz in 2022, two years into training" loading="lazy" />
-            <figcaption><span class="year">2022</span><span class="caption">The work</span></figcaption>
+            <figcaption><span class="result-year">2022</span><span class="result-caption">The work</span></figcaption>
           </figure>
-          <figure class="progress-frame is-current reveal">
+          <figure class="result-card is-current reveal">
             <img src="assets/progress-2026.webp" width="640" height="640" alt="Aziz in 2026, the latest point in the progression" loading="lazy" />
-            <figcaption><span class="year">2026</span><span class="caption">Now</span></figcaption>
+            <figcaption><span class="result-year">2026</span><span class="result-caption">Now</span></figcaption>
           </figure>
         </div>
 
@@ -355,25 +191,172 @@
           </div>
         </section>
         -->
+      </div>
+    </section>
 
-        <div class="insta-feed" aria-label="Instagram challenge feed">
-          <div class="insta-feed-head">
-            <div>
-              <h3>Day X of 100</h3>
-              <p>I'm posting the process on Instagram. Follow along for training, food and the honest middle bit.</p>
+    <!-- ============================ A TO Z ============================ -->
+    <section class="section" aria-labelledby="azTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">The name</p>
+          <h2 class="section-title" id="azTitle">A to Z, in one plan.</h2>
+          <p class="section-lead">A-ZYZZ means A to Z fitness: training, nutrition and meals in one place, with a nod to my inspiration.</p>
+        </div>
+        <div class="az-list">
+          <article class="az-item reveal"><h3>Training</h3><p>Strength and conditioning built for your body and your goal.</p></article>
+          <article class="az-item reveal"><h3>Nutrition</h3><p>Clear guidance you can actually follow at home.</p></article>
+          <article class="az-item reveal"><h3>Meals</h3><p>Practical meal plans, with meal prep on the way.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ WHO IT'S FOR ============================ -->
+    <section class="section section-tint" aria-labelledby="whoTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Who I coach</p>
+          <h2 class="section-title" id="whoTitle">Built around you.</h2>
+          <p class="section-lead">Whether you've got a week or a year, the plan starts where you are.</p>
+        </div>
+        <ul class="who-list reveal">
+          <li><strong>Beginners.</strong> Start with good habits and clear coaching.</li>
+          <li><strong>Busy professionals.</strong> Short, focused sessions that fit your week.</li>
+          <li><strong>Back after a break.</strong> Rebuild safely and at your pace.</li>
+          <li><strong>Adults 40+.</strong> Strength After 40, built to protect joints and keep you capable.</li>
+        </ul>
+        <p class="who-note reveal">Not for you if you want a quick fix. I coach real, lasting change.</p>
+      </div>
+    </section>
+
+    <!-- ============================ HOW IT WORKS ============================ -->
+    <section class="section" id="how" aria-labelledby="howTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title" id="howTitle">Four steps. No guesswork.</h2>
+          <p class="section-lead">A clear process, so you always know what comes next.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><span class="num">01</span><h3>Assess</h3><p>Health screen, goals and your starting point.</p></article>
+          <article class="step reveal"><span class="num">02</span><h3>Programme</h3><p>A plan built for your body, time and location.</p></article>
+          <article class="step reveal"><span class="num">03</span><h3>Coach</h3><p>Hands-on technique work and clear cues.</p></article>
+          <article class="step reveal"><span class="num">04</span><h3>Adapt</h3><p>Regular reviews and real adjustments.</p></article>
+        </div>
+        <div class="timeline reveal" aria-label="Programme timeline">
+          <span>Day 1 · assessment</span>
+          <span>Weekly check-ins</span>
+          <span>Day 30 · review</span>
+          <span>Day 60 · review</span>
+          <span>Day 90 · review</span>
+        </div>
+        <p class="retention reveal">Weekly check-ins, visible progress tracking (lifts, measurements, photos), milestone reviews and fast WhatsApp replies keep you moving.</p>
+      </div>
+    </section>
+
+    <!-- ============================ PACKAGES ============================ -->
+    <section class="section section-tint packages-section" id="packages" aria-labelledby="packagesTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Packages</p>
+          <h2 class="section-title" id="packagesTitle">Choose your runway.</h2>
+          <p class="section-lead">All prices in KES. Everything is built around you on the free call. One session if you want to start. 90 days if you want it to stick.</p>
+        </div>
+
+        <div class="price-menu">
+          <article class="price-row reveal">
+            <div class="price-info">
+              <span class="price-tag">One-off</span>
+              <h3>Single 1:1 Session</h3>
+              <ul class="price-points">
+                <li>One focused session built around your goal.</li>
+                <li>Training, nutrition or meal planning, depending on what you need.</li>
+                <li>At home, at a gym in Nairobi, or online.</li>
+              </ul>
             </div>
-            <a class="text-link" href="https://www.instagram.com/azyzz_2.0/" target="_blank" rel="noopener noreferrer" data-track="Instagram follow" aria-label="Follow along with Aziz on Instagram">Follow along <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="insta-track" aria-hidden="true">
-            <div class="insta-tile">[INSTAGRAM GRID IMAGE]<br />Day X of 100</div>
-            <div class="insta-tile">[INSTAGRAM GRID IMAGE]<br />Training</div>
-            <div class="insta-tile">[INSTAGRAM GRID IMAGE]<br />Food</div>
-            <div class="insta-tile">[INSTAGRAM GRID IMAGE]<br />The middle bit</div>
-            <div class="insta-tile">[INSTAGRAM GRID IMAGE]<br />Day X of 100</div>
-            <div class="insta-tile">[INSTAGRAM GRID IMAGE]<br />Training</div>
-            <div class="insta-tile">[INSTAGRAM GRID IMAGE]<br />Food</div>
-            <div class="insta-tile">[INSTAGRAM GRID IMAGE]<br />The middle bit</div>
-          </div>
+            <div class="price-buy">
+              <p class="price-amount">KES 2,500</p>
+              <p class="price-unit">per 1-on-1 session</p>
+              <a href="#contact" class="btn btn-ghost" data-track="Single enquire">Book a free call</a>
+            </div>
+          </article>
+
+          <article class="price-row reveal">
+            <div class="price-info">
+              <span class="price-tag">3 sessions</span>
+              <h3>Weekly</h3>
+              <ul class="price-points">
+                <li>A focused week of coaching, check-ins and adjustments.</li>
+                <li>Ideal for a reset, a kickstart or a short stay in Nairobi.</li>
+                <li>Built around your schedule and location.</li>
+              </ul>
+            </div>
+            <div class="price-buy">
+              <p class="price-amount">KES 6,500</p>
+              <p class="price-unit">3 sessions · about KES 2,167 each</p>
+              <p class="saving">KES 1,000 less than 3 single sessions.</p>
+              <a href="#contact" class="btn btn-ghost" data-track="Weekly enquire">Book a free call</a>
+            </div>
+          </article>
+
+          <article class="price-row reveal">
+            <div class="price-info">
+              <span class="price-tag">12 sessions</span>
+              <h3>Monthly</h3>
+              <ul class="price-points">
+                <li>Three sessions a week with a plan that adapts as you go.</li>
+                <li>Nutrition guidance and [MEAL PLAN / MEALS].</li>
+                <li>Weekly check-ins and a clear progress tracker.</li>
+              </ul>
+            </div>
+            <div class="price-buy">
+              <p class="price-amount">KES 24,000</p>
+              <p class="price-unit">12 sessions · KES 2,000 each</p>
+              <p class="saving">KES 6,000 less than 12 single sessions.</p>
+              <a href="#contact" class="btn btn-ghost" data-track="Monthly enquire">Book a free call</a>
+            </div>
+          </article>
+
+          <article class="price-row recommended reveal">
+            <div class="price-info">
+              <span class="price-tag">Recommended · Best value</span>
+              <h3>90-Day Transformation</h3>
+              <ul class="price-points">
+                <li>Full programme, nutrition guidance and [MEAL PLAN / MEALS].</li>
+                <li>Three sessions a week, weekly check-ins and WhatsApp support within [X] hours.</li>
+                <li>Progress tracking and reviews at day 30, 60 and 90, with real adjustments.</li>
+              </ul>
+            </div>
+            <div class="price-buy">
+              <p class="price-amount">KES 66,000</p>
+              <p class="price-unit">36 sessions across 12 weeks · about KES 1,833 each</p>
+              <p class="saving">KES 24,000 less than 36 single sessions.</p>
+              <a href="#contact" class="btn" data-track="90 Day enquire">Book a free call</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="freebies-note reveal">Extras at no charge: [LIST YOUR FREEBIES]</p>
+        <p class="packages-note reveal">Not sure how long you need? Most clients start with 90 days. Short on time? A single session or weekly block still gets you moving.</p>
+        <p class="policy-note reveal">Cancel or postpone with 24 hours’ notice. No charge, no upcharge.</p>
+      </div>
+    </section>
+
+    <!-- ============================ TRAIN WHERE ============================ -->
+    <section class="section" aria-labelledby="whereTitle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Location</p>
+          <h2 class="section-title" id="whereTitle">Train where it works.</h2>
+          <p class="section-lead">Based in Nairobi, available in person or remotely.</p>
+        </div>
+        <div class="places">
+          <article class="place reveal"><h3>At your home</h3><p>I come to you and adapt the session to your space and equipment.</p></article>
+          <article class="place reveal"><h3>At the gym</h3><p>Hands-on technique work with a programme that makes sense.</p></article>
+          <article class="place reveal"><h3>Online</h3><p>Structured training, video feedback and regular check-ins, wherever you are.</p></article>
+        </div>
+        <div class="secondary-row">
+          <article class="place reveal"><h3>Group training</h3><p>Two to six people, with shared accountability and a plan built around the group.</p></article>
+          <article class="place reveal"><h3>Corporate &amp; events</h3><p>On-site sessions for teams, wellness days and private events in Nairobi.</p></article>
         </div>
       </div>
     </section>
@@ -382,11 +365,11 @@
     <section class="section section-tint" aria-labelledby="aboutTitle">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="eyebrow">About Aziz</span>
+          <p class="eyebrow">About Aziz</p>
           <h2 class="section-title" id="aboutTitle">Calm, clear coaching.</h2>
         </div>
         <div class="about-copy reveal">
-          <p>I'm Aziz, a personal trainer in Nairobi. I coach in person and online, and built A-ZYZZ to bring training, nutrition and meals together.</p>
+          <p class="about-lede">I'm Aziz, a personal trainer in Nairobi. I coach in person and online, and built A-ZYZZ to bring training, nutrition and meals together.</p>
           <p>I work from evidence, not guesswork. Every client starts with a health screen, and I ask for doctor clearance when it's relevant.</p>
           <p>Safety comes first. I keep learning, keep tracking and keep the plan honest, so what you build here is yours for life.</p>
         </div>
@@ -399,11 +382,47 @@
       </div>
     </section>
 
+    <!-- ============================ INSTAGRAM JOURNAL ============================ -->
+    <section class="section insta-section" aria-labelledby="instaTitle">
+      <div class="wrap">
+        <div class="insta-head reveal">
+          <div>
+            <p class="eyebrow">Instagram journal</p>
+            <h2 class="section-title" id="instaTitle">Day X of 100</h2>
+            <p class="section-lead">I'm posting the process on Instagram. Follow along for training, food and the honest middle bit.</p>
+          </div>
+          <a class="text-link" href="https://www.instagram.com/azyzz_2.0/" target="_blank" rel="noopener noreferrer" data-track="Instagram follow" aria-label="Follow along with Aziz on Instagram">Follow along <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="insta-grid" aria-label="Instagram grid preview">
+          <div class="insta-tile"><span>[INSTAGRAM GRID IMAGE]</span><strong>Day X of 100</strong></div>
+          <div class="insta-tile"><span>[INSTAGRAM GRID IMAGE]</span><strong>Training</strong></div>
+          <div class="insta-tile"><span>[INSTAGRAM GRID IMAGE]</span><strong>Food</strong></div>
+          <div class="insta-tile"><span>[INSTAGRAM GRID IMAGE]</span><strong>The middle bit</strong></div>
+          <div class="insta-tile"><span>[INSTAGRAM GRID IMAGE]</span><strong>Day X of 100</strong></div>
+          <div class="insta-tile"><span>[INSTAGRAM GRID IMAGE]</span><strong>Training</strong></div>
+          <div class="insta-tile"><span>[INSTAGRAM GRID IMAGE]</span><strong>Food</strong></div>
+          <div class="insta-tile"><span>[INSTAGRAM GRID IMAGE]</span><strong>The middle bit</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ WAITLIST ============================ -->
+    <section class="waitlist" aria-labelledby="waitlistTitle">
+      <div class="wrap waitlist-inner">
+        <div>
+          <p class="eyebrow">Coming next</p>
+          <h2 id="waitlistTitle">Meal prep and Coded Strength are on the way.</h2>
+          <p>Join the list and I'll let you know when they land.</p>
+        </div>
+        <button type="button" class="btn" data-interest="Waitlist" data-track="Waitlist join">Join the list</button>
+      </div>
+    </section>
+
     <!-- ============================ FAQ ============================ -->
     <section class="section" aria-labelledby="faqTitle">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="eyebrow">FAQ</span>
+          <p class="eyebrow">FAQ</p>
           <h2 class="section-title" id="faqTitle">Good questions.</h2>
           <p class="section-lead">Everything you might want to ask before we talk.</p>
         </div>
@@ -421,11 +440,11 @@
       </div>
     </section>
 
-    <!-- ============================ FINAL CTA + FORM ============================ -->
-    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+    <!-- ============================ CONTACT + FORM ============================ -->
+    <section class="section dark-band contact" id="contact" aria-labelledby="contactTitle">
       <div class="wrap contact-grid">
         <div class="reveal">
-          <span class="eyebrow">Contact</span>
+          <p class="eyebrow">Contact</p>
           <h2 class="section-title" id="contactTitle">Let's talk.</h2>
           <p class="section-lead contact-lead">Tell me where you are and where you want to get to. I'll tell you honestly how I can help.</p>
           <p class="risk-note">Free 15-minute call. No pressure, no obligation.</p>
@@ -534,10 +553,6 @@
       <span class="binary-reveal" aria-hidden="true">Built in collaboration with Bin Boi Studio ↗</span>
     </a>
   </footer>
-
-  <a class="floating-wa" href="https://wa.me/254748116805" data-wa="floating" data-track="Floating WhatsApp" aria-label="Message Aziz on WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.5 2 2 6.49 2 12.02c0 1.77.47 3.5 1.35 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.04 22C17.57 22 22 17.51 22 12.02 22 6.49 17.57 2 12.04 2Zm0 18.15c-1.67 0-3.3-.45-4.73-1.3l-.34-.2-3.04.8.81-2.96-.22-.35A8.13 8.13 0 0 1 3.9 12.02c0-4.48 3.65-8.12 8.14-8.12 2.17 0 4.22.85 5.76 2.38a8.08 8.08 0 0 1 2.38 5.74c0 4.48-3.65 8.13-8.14 8.13Zm4.46-6.09c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.17.24-.63.79-.78.95-.14.17-.29.19-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.01-.37.11-.49.11-.11.24-.29.36-.43.12-.15.16-.24.24-.4.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.17 1.72 2.62 4.16 3.68.58.25 1.04.4 1.39.51.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
-  </a>
 
   <button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 4.5 12h4.75v7.5h5.5V12h4.75z"/></svg>
